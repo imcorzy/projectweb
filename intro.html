@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+    <title>ผู้จัดทำ - BookStore</title>
+    <style>
+        .kanit-regular {
+  font-family: "Kanit", sans-serif; 
+    font-weight: 400;
+    font-style: normal;
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* Navbar Style */
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .header-section h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Card Section */
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 60px 20px;
+        }
+
+        .about-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            color: #333;
+        }
+
+        .profile-img-wrapper {
+            flex-shrink: 0;
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid #f0f0f0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .info-content {
+            flex-grow: 1;
+        }
+
+        .info-content h2 {
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .info-content p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .template-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .template-link:hover {
+            border-color: #667eea;
+        }
+
+        /* Badges Style */
+        .badge-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #fdf2f2;
+            color: #e67e22;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: 600;
+            border: 1px solid #ffe8d6;
+        }
+
+        .badge-id {
+            background: #fff8eb;
+            color: #d35400;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .about-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 25px;
+            }
+
+            .badge-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">BookStore</a>
+        </div>
+    </nav>
+
+    <div class="header-section">
+        <h1>ผู้จัดทำ</h1>
+        <p>โปรเจกต์ร้านหนังสือออนไลน์เพื่อการเรียนรู้</p>
+    </div>
+
+    <div class="content-container">
+        <div class="about-card">
+            <div class="profile-img-wrapper">
+                <img src="https://images.workpointtoday.com/workpointnews/2024/11/28130619/1732773975_74436_WEB_57.webp" alt="Profile Image" class="profile-img">
+            </div>
+
+            <div class="info-content">
+                <h2>BOOKSTORE PROJECT</h2>
+                <p>จัดทำขึ้นในรายวิชา web technology</p>
+                <p>ข้อมูลทั้งหมดถูกออกแบบมาเพื่อให้ตอบโจทย์ประสบการณ์การใช้งานที่ดีที่สุดสำหรับคนรักการอ่านทุกคน</p>
+                
+                <a href="#" class="template-link">เรียนรู้เพิ่มเติม</a>
+                
+                <div class="badge-group">
+                    <span class="badge">จัดทำโดย: นางสาวพิมชนก วิชัยปะ</span>
+                    <span class="badge badge-id">รหัสนิสิต: 67314315</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรโมชั่นพิเศษ - ร้านหนังสือออนไลน์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+    <style>
+        .kanit-regular {
+  font-family: "Kanit", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Banner Carousel */
+        .banner-section {
+            margin-bottom: 50px;
+        }
+
+        .banner-carousel {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 400px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .banner-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .banner-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+        }
+
+        .banner-slide:nth-child(2) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .banner-slide:nth-child(3) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .banner-content h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .banner-content p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        .banner-btn {
+            font-family: "Kanit", sans-serif;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .banner-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Promotion Cards */
+        .section-title {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .promotion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .promo-card {
+            font-family: "Kanit", sans-serif;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .promo-header {
+            font-family: "Kanit", sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .promo-card:nth-child(2) .promo-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .promo-card:nth-child(3) .promo-header {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .promo-card:nth-child(4) .promo-header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .discount-badge {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .promo-title {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .promo-body {
+            padding: 30px;
+        }
+
+        .promo-body h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .promo-body ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .promo-body li {
+            padding: 10px 0;
+            color: #666;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .promo-body li:before {
+            content: "✓ ";
+            color: #43e97b;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .promo-footer {
+            padding: 0 30px 30px;
+        }
+
+        .promo-code {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+            border: 2px dashed #ddd;
+        }
+
+        .promo-code strong {
+            color: #667eea;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+        }
+
+        .use-promo-btn {
+            font-family: "Kanit", sans-serif;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .use-promo-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .expiry {
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* Flash Sale Section */
+        .flash-sale {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .flash-sale-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .flash-sale-header h2 {
+            color: #ff4757;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .countdown-item {
+            text-align: center;
+            background: #ff4757;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .countdown-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .countdown-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .flash-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .flash-product {
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .flash-product:hover {
+            border-color: #ff4757;
+            transform: scale(1.05);
+        }
+
+        .flash-product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .flash-product h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .price-box {
+            margin: 15px 0;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .sale-price {
+            color: #ff4757;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .banner-carousel {
+                height: 300px;
+            }
+
+            .banner-content h2 {
+                font-size: 2em;
+            }
+
+            .banner-content p {
+                font-size: 1em;
+            }
+
+            .promotion-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .countdown-item {
+                padding: 15px;
+                min-width: 60px;
+            }
+        }
+        /* Navbar Styles */
+.navbar {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px); /* เอฟเฟกต์กระจกฝ้า */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 30px;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 0.7;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+}
+
+.cart-btn {
+    background: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #667eea;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ปรับปรุง Responsive สำหรับหน้าจอมือถือ */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* ซ่อนเมนูบนมือถือ (สามารถทำ Hamburger Menu เพิ่มภายหลังได้) */
+    }
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">BookStore</a>
+        <ul class="nav-links">
+            <li><a href="./index.html">หน้าแรก</a></li>
+                <li><a href="./promotion.html">โปรโมชั่น</a></li>
+                <li><a href="./contact.html">ติดต่อเรา</a></li>
+                <li><a href="./req.html">ขอหนังสือ</a></li>
+                <li><a href="auth.html">เข้าสู่ระบบ | สมัครสมาชิก</a></li>
+        </ul>
+        <div class="nav-icons">
+            <button class="cart-btn">🛒 <span>0</span></button>
+        </div>
+    </div>
+</nav>
+    <div class="container">
+        <header>
+            <h1>🎉 โปรโมชั่นพิเศษ</h1>
+            <p class="subtitle">ข้อเสนอสุดพิเศษที่คุณไม่ควรพลาด</p>
+        </header>
+
+        <!-- Banner Carousel -->
+        <section class="banner-section">
+            <div class="banner-carousel">
+                <div class="banner-slide active">
+                    <div class="banner-content">
+                        <h2>ลดสูงสุด 50%</h2>
+                        <p>สำหรับหนังสือหมวดพัฒนาตนเองทุกเล่ม</p>
+                        <button class="banner-btn">ช้อปเลย</button>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-content">
+                        <h2>ซื้อ 2 แถม 1</h2>
+                        <p>หนังสือนิยายชุดพิเศษ</p>
+                        <button class="banner-btn">ดูรายละเอียด</button>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-content">
+                        <h2>ฟรีค่าส่ง</h2>
+                        <p>เมื่อซื้อครบ 500 บาท</p>
+                        <button class="banner-btn">เริ่มช้อป</button>
+                    </div>
+                </div>
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="goToSlide(0)"></span>
+                    <span class="dot" onclick="goToSlide(1)"></span>
+                    <span class="dot" onclick="goToSlide(2)"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flash Sale -->
+        <section class="flash-sale">
+            <div class="flash-sale-header">
+                <h2>⚡ Flash Sale วันนี้</h2>
+                <p style="color: #666;">รีบช้อปก่อนหมดเวลา!</p>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">12</div>
+                        <div class="countdown-label">ชั่วโมง</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">34</div>
+                        <div class="countdown-label">นาที</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">56</div>
+                        <div class="countdown-label">วินาที</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flash-products">
+                <div class="flash-product">
+                    <img src="https://via.placeholder.com/200x300?text=Flash+Sale+1" alt="Product">
+                    <h4>Atomic Habits</h4>
+                    <div class="price-box">
+                        <div class="original-price">฿350</div>
+                        <div class="sale-price">฿199</div>
+                    </div>
+                    <button class="use-promo-btn">ซื้อเลย</button>
+                </div>
+                <div class="flash-product">
+                    <img src="https://via.placeholder.com/200x300?text=Flash+Sale+2" alt="Product">
+                    <h4>Deep Work</h4>
+                    <div class="price-box">
+                        <div class="original-price">฿360</div>
+                        <div class="sale-price">฿249</div>
+                    </div>
+                    <button class="use-promo-btn">ซื้อเลย</button>
+                </div>
+                <div class="flash-product">
+                    <img src="https://via.placeholder.com/200x300?text=Flash+Sale+3" alt="Product">
+                    <h4>Thinking Fast & Slow</h4>
+                    <div class="price-box">
+                        <div class="original-price">฿420</div>
+                        <div class="sale-price">฿299</div>
+                    </div>
+                    <button class="use-promo-btn">ซื้อเลย</button>
+                </div>
+                <div class="flash-product">
+                    <img src="https://via.placeholder.com/200x300?text=Flash+Sale+4" alt="Product">
+                    <h4>Sapiens</h4>
+                    <div class="price-box">
+                        <div class="original-price">฿480</div>
+                        <div class="sale-price">฿349</div>
+                    </div>
+                    <button class="use-promo-btn">ซื้อเลย</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotion Cards -->
+        <h2 class="section-title">🎁 โปรโมชั่นพิเศษประจำเดือน</h2>
+        <div class="promotion-grid">
+            <div class="promo-card">
+                <div class="promo-header">
+                    <div class="discount-badge">30% OFF</div>
+                    <div class="promo-title">ส่วนลดสมาชิกใหม่</div>
+                </div>
+                <div class="promo-body">
+                    <h3>สิทธิพิเศษ:</h3>
+                    <ul>
+                        <li>ลด 30% สำหรับการซื้อครั้งแรก</li>
+                        <li>ใช้ได้กับหนังสือทุกหมวดหมู่</li>
+                        <li>ไม่มีขั้นต่ำในการสั่งซื้อ</li>
+                    </ul>
+                </div>
+                <div class="promo-footer">
+                    <div class="promo-code">
+                        รหัส: <strong>NEWMEMBER30</strong>
+                    </div>
+                    <button class="use-promo-btn">ใช้โค้ดนี้</button>
+                    <div class="expiry">⏰ หมดอายุ: 31 ม.ค. 2026</div>
+                </div>
+            </div>
+
+            <div class="promo-card">
+                <div class="promo-header">
+                    <div class="discount-badge">ซื้อ 2 แถม 1</div>
+                    <div class="promo-title">โปรหนังสือนิยาย</div>
+                </div>
+                <div class="promo-body">
+                    <h3>สิทธิพิเศษ:</h3>
+                    <ul>
+                        <li>ซื้อหนังสือนิยาย 2 เล่ม แถม 1 เล่ม</li>
+                        <li>เลือกได้ทุกชื่อเรื่อง</li>
+                        <li>รับฟรีหนังสือเล่มที่ราคาต่ำที่สุด</li>
+                    </ul>
+                </div>
+                <div class="promo-footer">
+                    <div class="promo-code">
+                        รหัส: <strong>NOVEL21</strong>
+                    </div>
+                    <button class="use-promo-btn">ใช้โค้ดนี้</button>
+                    <div class="expiry">⏰ หมดอายุ: 15 ม.ค. 2026</div>
+                </div>
+            </div>
+
+            <div class="promo-card">
+                <div class="promo-header">
+                    <div class="discount-badge">ฟรีค่าส่ง</div>
+                    <div class="promo-title">จัดส่งฟรีทั่วไทย</div>
+                </div>
+                <div class="promo-body">
+                    <h3>สิทธิพิเศษ:</h3>
+                    <ul>
+                        <li>ฟรีค่าส่งเมื่อซื้อครบ 500 บาท</li>
+                        <li>จัดส่งถึงบ้านทั่วประเทศ</li>
+                        <li>ใช้ได้กับทุกรายการสั่งซื้อ</li>
+                    </ul>
+                </div>
+                <div class="promo-footer">
+                    <div class="promo-code">
+                        รหัส: <strong>FREESHIP500</strong>
+                    </div>
+                    <button class="use-promo-btn">ใช้โค้ดนี้</button>
+                    <div class="expiry">⏰ หมดอายุ: 31 ม.ค. 2026</div>
+                </div>
+            </div>
+
+            <div class="promo-card">
+                <div class="promo-header">
+                    <div class="discount-badge">50% OFF</div>
+                    <div class="promo-title">ลดครึ่งราคา</div>
+                </div>
+                <div class="promo-body">
+                    <h3>สิทธิพิเศษ:</h3>
+                    <ul>
+                        <li>ลด 50% หนังสือหมวดพัฒนาตนเอง</li>
+                        <li>ใช้ได้กับรายการที่ร่วมรายการ</li>
+                        <li>จำกัด 1 โค้ดต่อ 1 คน</li>
+                    </ul>
+                </div>
+                <div class="promo-footer">
+                    <div class="promo-code">
+                        รหัส: <strong>SELFDEVELOP50</strong>
+                    </div>
+                    <button class="use-promo-btn">ใช้โค้ดนี้</button>
+                    <div class="expiry">⏰ หมดอายุ: 20 ม.ค. 2026</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Banner Carousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.banner-slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = n;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function goToSlide(n) {
+            showSlide(n);
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Auto slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            
+            const diff = endOfDay - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
